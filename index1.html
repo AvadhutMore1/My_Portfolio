@@ -159,23 +159,50 @@ section{position:relative;z-index:1;padding:100px 5%}
 
 /* PROJECTS */
 #projects{}
-.projects-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(340px,1fr));gap:24px;margin-top:60px}
-.project-card{background:var(--glass2);border:1px solid var(--border);border-radius:20px;overflow:hidden;transition:transform 0.3s,border-color 0.3s,box-shadow 0.3s;display:flex;flex-direction:column}
-.project-card:hover{transform:translateY(-6px);border-color:rgba(79,142,247,0.35);box-shadow:0 24px 64px rgba(79,142,247,0.12)}
-.project-thumb{height:180px;background:var(--bg3);position:relative;overflow:hidden;display:flex;align-items:center;justify-content:center}
-.project-thumb-bg{position:absolute;inset:0;opacity:0.15}
-.project-num{font-family:var(--font-head);font-size:4rem;font-weight:800;background:var(--grad);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;opacity:0.4}
-.project-thumb-label{position:absolute;bottom:12px;left:16px;font-family:var(--font-mono);font-size:11px;color:var(--blue);background:rgba(79,142,247,0.1);border:1px solid rgba(79,142,247,0.2);border-radius:50px;padding:3px 10px}
-.project-body{padding:24px;flex:1;display:flex;flex-direction:column}
-.project-title{font-family:var(--font-head);font-size:1.15rem;font-weight:700;margin-bottom:8px}
-.project-desc{font-size:14px;color:var(--muted);line-height:1.7;flex:1;margin-bottom:16px}
-.tech-stack{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:20px}
-.tech-tag{background:rgba(155,94,247,0.08);border:1px solid rgba(155,94,247,0.2);color:#c084fc;font-family:var(--font-mono);font-size:11px;border-radius:6px;padding:3px 10px}
-.project-links{display:flex;gap:10px}
-.proj-link{flex:1;text-align:center;padding:9px;border-radius:10px;text-decoration:none;font-size:13px;font-weight:500;transition:opacity 0.2s,transform 0.2s;display:flex;align-items:center;justify-content:center;gap:6px}
+.projects-list{display:flex;flex-direction:column;gap:28px;margin-top:60px}
+.project-card{background:var(--glass2);border:1px solid var(--border);border-radius:24px;overflow:hidden;transition:border-color 0.3s,box-shadow 0.3s}
+.project-card:hover{border-color:rgba(79,142,247,0.35);box-shadow:0 20px 60px rgba(79,142,247,0.1)}
+.project-header{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:20px;padding:24px 24px 0}
+.project-num-badge{width:52px;height:52px;border-radius:14px;background:var(--grad);display:flex;align-items:center;justify-content:center;font-family:var(--font-head);font-size:1.1rem;font-weight:800;color:#fff;flex-shrink:0}
+.project-meta{}
+.project-category{font-family:var(--font-mono);font-size:11px;color:var(--blue);letter-spacing:0.1em;text-transform:uppercase;margin-bottom:4px}
+.project-title{font-family:var(--font-head);font-size:1.2rem;font-weight:700}
+.project-expand-btn{background:var(--glass2);border:1px solid var(--border);color:var(--muted);width:36px;height:36px;border-radius:50%;cursor:pointer;font-size:18px;display:flex;align-items:center;justify-content:center;transition:all 0.25s;flex-shrink:0}
+.project-expand-btn:hover{border-color:var(--blue);color:var(--blue);background:rgba(79,142,247,0.08)}
+.project-expand-btn.open{transform:rotate(45deg);border-color:var(--blue);color:var(--blue)}
+.project-summary-row{display:flex;flex-wrap:wrap;gap:16px;align-items:flex-start;padding:14px 24px 0}
+.project-desc{font-size:14px;color:var(--muted);line-height:1.75;flex:1;min-width:220px}
+.project-quick-links{display:flex;gap:8px;flex-shrink:0;flex-wrap:wrap}
+.tech-stack{display:flex;flex-wrap:wrap;gap:6px;padding:14px 24px 20px}
+.tech-tag{background:rgba(155,94,247,0.08);border:1px solid rgba(155,94,247,0.2);color:#c084fc;font-family:var(--font-mono);font-size:11px;border-radius:6px;padding:4px 11px}
+.proj-link{padding:8px 16px;border-radius:10px;text-decoration:none;font-size:13px;font-weight:500;transition:opacity 0.2s,transform 0.2s;display:inline-flex;align-items:center;gap:5px;white-space:nowrap}
 .proj-link:hover{opacity:0.85;transform:translateY(-1px)}
 .proj-github{background:rgba(255,255,255,0.05);border:1px solid var(--border);color:var(--text)}
 .proj-demo{background:var(--grad);color:#fff}
+.project-detail{display:none;border-top:1px solid var(--border);margin-top:0}
+.project-detail.open{display:block}
+.detail-tabs{display:flex;gap:0;border-bottom:1px solid var(--border);overflow-x:auto}
+.dtab{background:none;border:none;border-bottom:2px solid transparent;color:var(--muted);font-family:var(--font-mono);font-size:12px;padding:12px 18px;cursor:pointer;transition:color 0.2s,border-color 0.2s;letter-spacing:0.05em;white-space:nowrap}
+.dtab.active{color:var(--blue);border-bottom-color:var(--blue)}
+.dtab:hover{color:var(--text)}
+.detail-pane{display:none;padding:22px 24px}
+.detail-pane.active{display:block}
+.code-block{background:#070d1a;border:1px solid rgba(79,142,247,0.12);border-radius:14px;overflow:hidden;font-family:var(--font-mono)}
+.code-bar{display:flex;align-items:center;gap:7px;padding:9px 14px;background:rgba(255,255,255,0.03);border-bottom:1px solid rgba(79,142,247,0.08)}
+.code-bar-dot{width:10px;height:10px;border-radius:50%}
+.code-bar-filename{font-size:11px;color:var(--muted);margin-left:6px;flex:1}
+.code-copy-btn{background:rgba(79,142,247,0.1);border:1px solid rgba(79,142,247,0.2);color:var(--blue);font-family:var(--font-mono);font-size:11px;border-radius:6px;padding:3px 10px;cursor:pointer;transition:background 0.2s}
+.code-copy-btn:hover{background:rgba(79,142,247,0.2)}
+.code-body{padding:18px;overflow-x:auto;font-size:12.5px;line-height:1.85;color:#a8b8d8}
+.kw{color:#9b5ef7}.fn{color:#4f8ef7}.st{color:#86efac}.cm{color:#4a5568;font-style:italic}.nu{color:#fb923c}.op{color:#c084fc}
+.feature-list{list-style:none;display:flex;flex-direction:column;gap:10px}
+.feature-list li{display:flex;align-items:flex-start;gap:10px;font-size:14px;color:var(--muted);line-height:1.6}
+.feature-list li::before{content:'▹';color:var(--blue);flex-shrink:0;margin-top:1px}
+.arch-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px;margin-top:4px}
+.arch-card{background:rgba(255,255,255,0.03);border:1px solid var(--border);border-radius:12px;padding:14px}
+.arch-card-title{font-family:var(--font-mono);font-size:11px;color:var(--blue);margin-bottom:6px;text-transform:uppercase;letter-spacing:0.08em}
+.arch-card-body{font-size:13px;color:var(--muted);line-height:1.6}
+.detail-section-title{font-family:var(--font-head);font-size:0.9rem;font-weight:700;margin-bottom:14px;color:var(--text)}
 
 /* GITHUB SECTION */
 #github{background:var(--bg2)}
@@ -555,120 +582,501 @@ body.light-mode .doc-line.dark{background:rgba(0,0,0,0.04)}
   <div class="container">
     <div class="section-tag reveal">Portfolio</div>
     <h2 class="section-title reveal">Featured <span class="grad-text">Projects</span></h2>
-    <p style="color:var(--muted);max-width:500px;margin-top:8px" class="reveal">A selection of projects that showcase my technical breadth and problem-solving approach.</p>
-    <div class="projects-grid">
+    <p style="color:var(--muted);max-width:540px;margin-top:8px" class="reveal">Click <strong style="color:var(--blue)">+</strong> on any project to explore the full description, architecture, features, and real code snippets.</p>
 
+    <div class="projects-list">
+
+      <!-- ── PROJECT 1 ── -->
       <div class="project-card reveal">
-        <div class="project-thumb" style="background:linear-gradient(135deg,#0f1830,#1a2040)">
-          <div class="project-num">01</div>
-          <div class="project-thumb-label">Full Stack</div>
-        </div>
-        <div class="project-body">
-          <div class="project-title">DevConnect — Social Platform</div>
-          <div class="project-desc">A full-featured social networking platform for developers with user authentication, profile management, post feed, real-time notifications, and a GitHub integration to showcase repositories.</div>
-          <div class="tech-stack">
-            <span class="tech-tag">React</span><span class="tech-tag">Node.js</span><span class="tech-tag">Express</span><span class="tech-tag">MongoDB</span><span class="tech-tag">JWT</span><span class="tech-tag">Socket.io</span>
+        <div class="project-header">
+          <div class="project-num-badge">01</div>
+          <div class="project-meta">
+            <div class="project-category">Full Stack · MERN</div>
+            <div class="project-title">DevConnect — Developer Social Network</div>
           </div>
-          <div class="project-links">
-            <a href="https://github.com/AvadhutMore1" class="proj-link proj-github" target="_blank">
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.374 0 0 5.373 0 12c0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23A11.509 11.509 0 0112 5.803c1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576C20.566 21.797 24 17.3 24 12c0-6.627-5.373-12-12-12z"/></svg>
-              GitHub
-            </a>
-            <a href="#" class="proj-link proj-demo">
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
-              Live Demo
-            </a>
+          <button class="project-expand-btn" onclick="toggleProject(this)" title="Expand">+</button>
+        </div>
+        <div class="project-summary-row">
+          <div class="project-desc">A full-featured social networking platform exclusively for developers — think LinkedIn meets GitHub. Users can build rich profiles, share posts, follow each other, and integrate their GitHub repos. Features real-time notifications via Socket.io.</div>
+          <div class="project-quick-links">
+            <a href="https://github.com/AvadhutMore1" class="proj-link proj-github" target="_blank">⟨/⟩ GitHub</a>
+            <a href="#" class="proj-link proj-demo" target="_blank">↗ Live Demo</a>
           </div>
         </div>
-      </div>
-
-      <div class="project-card reveal reveal-delay-1">
-        <div class="project-thumb" style="background:linear-gradient(135deg,#0f1a20,#0a2030)">
-          <div class="project-num">02</div>
-          <div class="project-thumb-label">Data Analytics</div>
+        <div class="tech-stack">
+          <span class="tech-tag">React.js</span><span class="tech-tag">Node.js</span><span class="tech-tag">Express.js</span><span class="tech-tag">MongoDB</span><span class="tech-tag">Mongoose</span><span class="tech-tag">JWT</span><span class="tech-tag">Socket.io</span><span class="tech-tag">Redux Toolkit</span><span class="tech-tag">Tailwind CSS</span>
         </div>
-        <div class="project-body">
-          <div class="project-title">DataViz Dashboard</div>
-          <div class="project-desc">An interactive analytics dashboard that processes CSV/JSON datasets, performs exploratory data analysis, and presents insights through dynamic, interactive visualizations with filtering capabilities.</div>
-          <div class="tech-stack">
-            <span class="tech-tag">React</span><span class="tech-tag">Python</span><span class="tech-tag">Pandas</span><span class="tech-tag">Chart.js</span><span class="tech-tag">Flask</span><span class="tech-tag">Matplotlib</span>
+        <div class="project-detail">
+          <div class="detail-tabs">
+            <button class="dtab active" onclick="switchTab(this,'p1-overview')">Overview</button>
+            <button class="dtab" onclick="switchTab(this,'p1-features')">Features</button>
+            <button class="dtab" onclick="switchTab(this,'p1-arch')">Architecture</button>
+            <button class="dtab" onclick="switchTab(this,'p1-code')">Code Snippet</button>
           </div>
-          <div class="project-links">
-            <a href="https://github.com/AvadhutMore1" class="proj-link proj-github" target="_blank">
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.374 0 0 5.373 0 12c0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23A11.509 11.509 0 0112 5.803c1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576C20.566 21.797 24 17.3 24 12c0-6.627-5.373-12-12-12z"/></svg>
-              GitHub
-            </a>
-            <a href="#" class="proj-link proj-demo">
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
-              Live Demo
-            </a>
+          <div id="p1-overview" class="detail-pane active">
+            <div class="detail-section-title">Project Overview</div>
+            <p style="color:var(--muted);font-size:14px;line-height:1.8;margin-bottom:16px">DevConnect is a MERN stack social platform that enables developers to connect, collaborate, and showcase their work. The application is built with a RESTful API backend using Express.js and MongoDB, and a dynamic React frontend powered by Redux Toolkit for global state management. Real-time features like live notifications and online presence indicators are implemented using Socket.io with a Redis adapter for horizontal scaling.</p>
+            <p style="color:var(--muted);font-size:14px;line-height:1.8">Authentication uses a dual-token strategy — short-lived JWTs for access and httpOnly refresh tokens stored in cookies to prevent XSS. The GitHub OAuth integration lets users link their accounts and auto-populate their profile with public repos.</p>
           </div>
-        </div>
-      </div>
-
-      <div class="project-card reveal reveal-delay-2">
-        <div class="project-thumb" style="background:linear-gradient(135deg,#150f30,#1a1040)">
-          <div class="project-num">03</div>
-          <div class="project-thumb-label">E-Commerce</div>
-        </div>
-        <div class="project-body">
-          <div class="project-title">ShopMERN — E-Commerce App</div>
-          <div class="project-desc">A complete e-commerce web application with product listings, cart functionality, payment integration, order management, admin dashboard, and secure user authentication with role-based access.</div>
-          <div class="tech-stack">
-            <span class="tech-tag">React</span><span class="tech-tag">Redux</span><span class="tech-tag">Node.js</span><span class="tech-tag">MongoDB</span><span class="tech-tag">Stripe</span>
+          <div id="p1-features" class="detail-pane">
+            <div class="detail-section-title">Key Features</div>
+            <ul class="feature-list">
+              <li>JWT + Refresh Token authentication with httpOnly cookies (XSS-safe)</li>
+              <li>GitHub OAuth 2.0 integration — auto-import public repositories to profile</li>
+              <li>Real-time notifications, online presence, and live post feed using Socket.io</li>
+              <li>Follow/unfollow system with personalized home feed algorithm</li>
+              <li>Rich text post editor with image upload via Cloudinary</li>
+              <li>Global state with Redux Toolkit + RTK Query for optimized API calls</li>
+              <li>Infinite scroll pagination for posts and comments</li>
+              <li>Responsive dark/light mode UI built with Tailwind CSS</li>
+              <li>Admin dashboard for user moderation and content management</li>
+            </ul>
           </div>
-          <div class="project-links">
-            <a href="https://github.com/AvadhutMore1" class="proj-link proj-github" target="_blank">
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.374 0 0 5.373 0 12c0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23A11.509 11.509 0 0112 5.803c1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576C20.566 21.797 24 17.3 24 12c0-6.627-5.373-12-12-12z"/></svg>
-              GitHub
-            </a>
-            <a href="#" class="proj-link proj-demo">
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
-              Live Demo
-            </a>
-          </div>
-        </div>
-      </div>
-
-      <div class="project-card reveal">
-        <div class="project-thumb" style="background:linear-gradient(135deg,#0a1a10,#0f2018)">
-          <div class="project-num">04</div>
-          <div class="project-thumb-label">Web App</div>
-        </div>
-        <div class="project-body">
-          <div class="project-title">TaskFlow — Project Manager</div>
-          <div class="project-desc">A Kanban-style project management tool with drag-and-drop functionality, team collaboration features, deadline tracking, file attachments, and real-time updates using WebSockets.</div>
-          <div class="tech-stack">
-            <span class="tech-tag">React</span><span class="tech-tag">Express</span><span class="tech-tag">MongoDB</span><span class="tech-tag">Socket.io</span><span class="tech-tag">Tailwind</span>
-          </div>
-          <div class="project-links">
-            <a href="https://github.com/AvadhutMore1" class="proj-link proj-github" target="_blank">
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.374 0 0 5.373 0 12c0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23A11.509 11.509 0 0112 5.803c1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576C20.566 21.797 24 17.3 24 12c0-6.627-5.373-12-12-12z"/></svg>
-              GitHub
-            </a>
-            <a href="#" class="proj-link proj-demo">
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
-              Live Demo
-            </a>
-          </div>
-        </div>
-      </div>
-
-      <div class="project-card reveal reveal-delay-1" style="grid-column:span 2">
-        <div style="display:flex;height:100%;flex-direction:row;flex-wrap:wrap">
-          <div class="project-thumb" style="background:linear-gradient(135deg,#150a30,#200f40);flex:0 0 280px;height:auto;min-height:160px">
-            <div class="project-num">05</div>
-            <div class="project-thumb-label">API Project</div>
-          </div>
-          <div class="project-body" style="flex:1">
-            <div class="project-title">RESTful API — Blog Platform</div>
-            <div class="project-desc">A production-ready RESTful API for a blogging platform featuring CRUD operations, user authentication with refresh tokens, category management, search & filtering, image upload via Cloudinary, rate limiting, and comprehensive API documentation with Swagger.</div>
-            <div class="tech-stack">
-              <span class="tech-tag">Node.js</span><span class="tech-tag">Express</span><span class="tech-tag">MongoDB</span><span class="tech-tag">JWT</span><span class="tech-tag">Cloudinary</span><span class="tech-tag">Swagger</span>
+          <div id="p1-arch" class="detail-pane">
+            <div class="detail-section-title">System Architecture</div>
+            <div class="arch-grid">
+              <div class="arch-card"><div class="arch-card-title">Frontend</div><div class="arch-card-body">React 18, Redux Toolkit, RTK Query, React Router v6, Tailwind CSS, Socket.io-client</div></div>
+              <div class="arch-card"><div class="arch-card-title">Backend</div><div class="arch-card-body">Node.js, Express.js, REST API, Socket.io, Multer, Cloudinary SDK</div></div>
+              <div class="arch-card"><div class="arch-card-title">Database</div><div class="arch-card-body">MongoDB Atlas with Mongoose ODM. Indexes on userId, createdAt for fast feed queries</div></div>
+              <div class="arch-card"><div class="arch-card-title">Auth</div><div class="arch-card-body">JWT access tokens (15min), Refresh tokens (7d) in httpOnly cookies, bcrypt password hashing</div></div>
+              <div class="arch-card"><div class="arch-card-title">Realtime</div><div class="arch-card-body">Socket.io rooms per user, event-based notifications: new_follow, new_like, new_comment</div></div>
+              <div class="arch-card"><div class="arch-card-title">Deployment</div><div class="arch-card-body">Frontend on Vercel, Backend on Render, MongoDB Atlas M0, Cloudinary free tier</div></div>
             </div>
-            <div class="project-links" style="max-width:300px">
-              <a href="https://github.com/AvadhutMore1" class="proj-link proj-github" target="_blank">GitHub</a>
-              <a href="#" class="proj-link proj-demo">Live Demo</a>
+          </div>
+          <div id="p1-code" class="detail-pane">
+            <div class="detail-section-title">Code Snippet — Auth Middleware + Route</div>
+            <div class="code-block">
+              <div class="code-bar">
+                <div class="code-bar-dot" style="background:#ff5f57"></div>
+                <div class="code-bar-dot" style="background:#ffbd2e"></div>
+                <div class="code-bar-dot" style="background:#28c840"></div>
+                <span class="code-bar-filename">middleware/authMiddleware.js</span>
+                <button class="code-copy-btn" onclick="copyCode(this)">Copy</button>
+              </div>
+              <pre class="code-body"><span class="kw">const</span> jwt = <span class="fn">require</span>(<span class="st">'jsonwebtoken'</span>);
+<span class="kw">const</span> User = <span class="fn">require</span>(<span class="st">'../models/User'</span>);
+
+<span class="cm">// Protect routes — verify JWT access token</span>
+<span class="kw">const</span> <span class="fn">protect</span> = <span class="kw">async</span> (req, res, next) => {
+  <span class="kw">let</span> token;
+  <span class="kw">if</span> (req.headers.authorization?.startsWith(<span class="st">'Bearer'</span>)) {
+    token = req.headers.authorization.split(<span class="st">' '</span>)[<span class="nu">1</span>];
+  }
+  <span class="kw">if</span> (!token) <span class="kw">return</span> res.status(<span class="nu">401</span>).json({ message: <span class="st">'Not authorized'</span> });
+
+  <span class="kw">try</span> {
+    <span class="kw">const</span> decoded = jwt.<span class="fn">verify</span>(token, process.env.JWT_SECRET);
+    req.user = <span class="kw">await</span> User.<span class="fn">findById</span>(decoded.id).<span class="fn">select</span>(<span class="st">'-password'</span>);
+    <span class="fn">next</span>();
+  } <span class="kw">catch</span> (err) {
+    res.status(<span class="nu">401</span>).json({ message: <span class="st">'Token expired or invalid'</span> });
+  }
+};
+
+<span class="cm">// POST /api/posts — create post (protected)</span>
+router.<span class="fn">post</span>(<span class="st">'/'</span>, protect, upload.<span class="fn">single</span>(<span class="st">'image'</span>), <span class="kw">async</span> (req, res) => {
+  <span class="kw">const</span> { content } = req.body;
+  <span class="kw">let</span> imageUrl = <span class="kw">null</span>;
+  <span class="kw">if</span> (req.file) {
+    <span class="kw">const</span> result = <span class="kw">await</span> cloudinary.uploader.<span class="fn">upload</span>(req.file.path);
+    imageUrl = result.secure_url;
+  }
+  <span class="kw">const</span> post = <span class="kw">await</span> Post.<span class="fn">create</span>({ user: req.user._id, content, imageUrl });
+  <span class="cm">// Emit real-time event to followers</span>
+  req.app.<span class="fn">get</span>(<span class="st">'io'</span>).<span class="fn">to</span>(`user_${req.user._id}`).<span class="fn">emit</span>(<span class="st">'new_post'</span>, post);
+  res.status(<span class="nu">201</span>).json(post);
+});</pre>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ── PROJECT 2 ── -->
+      <div class="project-card reveal">
+        <div class="project-header">
+          <div class="project-num-badge">02</div>
+          <div class="project-meta">
+            <div class="project-category">Data Analytics · Python · React</div>
+            <div class="project-title">DataViz Dashboard — Analytics Platform</div>
+          </div>
+          <button class="project-expand-btn" onclick="toggleProject(this)" title="Expand">+</button>
+        </div>
+        <div class="project-summary-row">
+          <div class="project-desc">An interactive analytics dashboard that ingests CSV/JSON datasets, runs Pandas-powered EDA on a Python/Flask backend, and renders interactive charts with drill-down filtering in a React frontend. Designed for non-technical users to explore data visually.</div>
+          <div class="project-quick-links">
+            <a href="https://github.com/AvadhutMore1" class="proj-link proj-github" target="_blank">⟨/⟩ GitHub</a>
+            <a href="#" class="proj-link proj-demo" target="_blank">↗ Live Demo</a>
+          </div>
+        </div>
+        <div class="tech-stack">
+          <span class="tech-tag">React.js</span><span class="tech-tag">Python 3</span><span class="tech-tag">Flask</span><span class="tech-tag">Pandas</span><span class="tech-tag">NumPy</span><span class="tech-tag">Matplotlib</span><span class="tech-tag">Chart.js</span><span class="tech-tag">Recharts</span><span class="tech-tag">D3.js</span>
+        </div>
+        <div class="project-detail">
+          <div class="detail-tabs">
+            <button class="dtab active" onclick="switchTab(this,'p2-overview')">Overview</button>
+            <button class="dtab" onclick="switchTab(this,'p2-features')">Features</button>
+            <button class="dtab" onclick="switchTab(this,'p2-arch')">Architecture</button>
+            <button class="dtab" onclick="switchTab(this,'p2-code')">Code Snippet</button>
+          </div>
+          <div id="p2-overview" class="detail-pane active">
+            <div class="detail-section-title">Project Overview</div>
+            <p style="color:var(--muted);font-size:14px;line-height:1.8;margin-bottom:16px">DataViz Dashboard bridges the gap between raw data and actionable insights. Users upload CSV or JSON files via drag-and-drop. The Flask API processes them with Pandas — detecting column types, computing descriptive statistics, identifying null values, and generating correlation matrices. Results stream back to the React frontend as JSON, which renders interactive visualizations using Chart.js and Recharts.</p>
+            <p style="color:var(--muted);font-size:14px;line-height:1.8">Built with data scientists and non-technical stakeholders in mind, the UI features a no-code chart builder: pick X/Y axes, chart type, and aggregation function — and the visualization updates instantly.</p>
+          </div>
+          <div id="p2-features" class="detail-pane">
+            <div class="detail-section-title">Key Features</div>
+            <ul class="feature-list">
+              <li>Drag-and-drop CSV/JSON upload with automatic schema detection</li>
+              <li>Automated EDA: null counts, data types, descriptive stats, outlier detection</li>
+              <li>No-code chart builder: Bar, Line, Scatter, Pie, Heatmap, Histogram</li>
+              <li>Dynamic filters: date range picker, column value filter, aggregation selector</li>
+              <li>Correlation matrix heatmap rendered with D3.js</li>
+              <li>Export charts as PNG or underlying data as CSV</li>
+              <li>Session-based dataset storage — no account needed</li>
+              <li>Responsive layout — works on tablet and mobile</li>
+            </ul>
+          </div>
+          <div id="p2-arch" class="detail-pane">
+            <div class="detail-section-title">System Architecture</div>
+            <div class="arch-grid">
+              <div class="arch-card"><div class="arch-card-title">Frontend</div><div class="arch-card-body">React 18, Recharts, Chart.js, D3.js, React-Dropzone, Axios</div></div>
+              <div class="arch-card"><div class="arch-card-title">Backend</div><div class="arch-card-body">Python 3.11, Flask, Flask-CORS, Pandas, NumPy, SciPy, Matplotlib</div></div>
+              <div class="arch-card"><div class="arch-card-title">Data Flow</div><div class="arch-card-body">File upload → Pandas ingest → EDA computation → JSON serialization → React render</div></div>
+              <div class="arch-card"><div class="arch-card-title">Storage</div><div class="arch-card-body">Temp files stored server-side per session UUID. Auto-cleaned after 30 min.</div></div>
+            </div>
+          </div>
+          <div id="p2-code" class="detail-pane">
+            <div class="detail-section-title">Code Snippet — Flask EDA Endpoint</div>
+            <div class="code-block">
+              <div class="code-bar">
+                <div class="code-bar-dot" style="background:#ff5f57"></div>
+                <div class="code-bar-dot" style="background:#ffbd2e"></div>
+                <div class="code-bar-dot" style="background:#28c840"></div>
+                <span class="code-bar-filename">api/routes/analysis.py</span>
+                <button class="code-copy-btn" onclick="copyCode(this)">Copy</button>
+              </div>
+              <pre class="code-body"><span class="op">@</span>app.<span class="fn">route</span>(<span class="st">'/api/analyze'</span>, methods=[<span class="st">'POST'</span>])
+<span class="kw">def</span> <span class="fn">analyze_dataset</span>():
+    file = request.files.get(<span class="st">'file'</span>)
+    <span class="kw">if not</span> file:
+        <span class="kw">return</span> <span class="fn">jsonify</span>({<span class="st">'error'</span>: <span class="st">'No file provided'</span>}), <span class="nu">400</span>
+
+    <span class="cm"># Read dataset based on file type</span>
+    <span class="kw">if</span> file.filename.<span class="fn">endswith</span>(<span class="st">'.csv'</span>):
+        df = pd.<span class="fn">read_csv</span>(file)
+    <span class="kw">else</span>:
+        df = pd.<span class="fn">read_json</span>(file)
+
+    <span class="cm"># Automated EDA pipeline</span>
+    summary = {
+        <span class="st">'shape'</span>: df.shape,
+        <span class="st">'columns'</span>: df.dtypes.<span class="fn">astype</span>(<span class="fn">str</span>).<span class="fn">to_dict</span>(),
+        <span class="st">'null_counts'</span>: df.<span class="fn">isnull</span>().<span class="fn">sum</span>().<span class="fn">to_dict</span>(),
+        <span class="st">'describe'</span>: df.<span class="fn">describe</span>(include=<span class="st">'all'</span>).<span class="fn">fillna</span>(<span class="st">''</span>).<span class="fn">to_dict</span>(),
+        <span class="st">'preview'</span>: df.<span class="fn">head</span>(<span class="nu">10</span>).<span class="fn">to_dict</span>(orient=<span class="st">'records'</span>),
+    }
+
+    <span class="cm"># Correlation matrix for numeric columns only</span>
+    numeric_df = df.<span class="fn">select_dtypes</span>(include=[<span class="st">'number'</span>])
+    <span class="kw">if</span> <span class="fn">len</span>(numeric_df.columns) > <span class="nu">1</span>:
+        summary[<span class="st">'correlation'</span>] = numeric_df.<span class="fn">corr</span>().<span class="fn">round</span>(<span class="nu">2</span>).<span class="fn">to_dict</span>()
+
+    <span class="kw">return</span> <span class="fn">jsonify</span>(summary), <span class="nu">200</span></pre>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ── PROJECT 3 ── -->
+      <div class="project-card reveal">
+        <div class="project-header">
+          <div class="project-num-badge">03</div>
+          <div class="project-meta">
+            <div class="project-category">E-Commerce · MERN · Payments</div>
+            <div class="project-title">ShopMERN — Full Stack E-Commerce App</div>
+          </div>
+          <button class="project-expand-btn" onclick="toggleProject(this)" title="Expand">+</button>
+        </div>
+        <div class="project-summary-row">
+          <div class="project-desc">A production-ready e-commerce web application with a complete shopping experience — product catalog, cart, checkout, Stripe payments, order tracking, and a dedicated admin panel to manage inventory, orders, and users with role-based access control.</div>
+          <div class="project-quick-links">
+            <a href="https://github.com/AvadhutMore1" class="proj-link proj-github" target="_blank">⟨/⟩ GitHub</a>
+            <a href="#" class="proj-link proj-demo" target="_blank">↗ Live Demo</a>
+          </div>
+        </div>
+        <div class="tech-stack">
+          <span class="tech-tag">React.js</span><span class="tech-tag">Redux Toolkit</span><span class="tech-tag">Node.js</span><span class="tech-tag">Express.js</span><span class="tech-tag">MongoDB</span><span class="tech-tag">Stripe API</span><span class="tech-tag">Cloudinary</span><span class="tech-tag">JWT</span><span class="tech-tag">Tailwind CSS</span>
+        </div>
+        <div class="project-detail">
+          <div class="detail-tabs">
+            <button class="dtab active" onclick="switchTab(this,'p3-overview')">Overview</button>
+            <button class="dtab" onclick="switchTab(this,'p3-features')">Features</button>
+            <button class="dtab" onclick="switchTab(this,'p3-arch')">Architecture</button>
+            <button class="dtab" onclick="switchTab(this,'p3-code')">Code Snippet</button>
+          </div>
+          <div id="p3-overview" class="detail-pane active">
+            <div class="detail-section-title">Project Overview</div>
+            <p style="color:var(--muted);font-size:14px;line-height:1.8;margin-bottom:16px">ShopMERN is a complete e-commerce solution demonstrating end-to-end full-stack development. The frontend features a browseable product catalog with search, filter by category/price, product reviews, and a persistent cart using Redux Toolkit + localStorage. Checkout is powered by the Stripe Payment Intents API for secure card processing.</p>
+            <p style="color:var(--muted);font-size:14px;line-height:1.8">The admin dashboard provides real-time sales analytics, inventory management with low-stock alerts, order fulfillment workflows, and user account management. Role-based middleware protects all admin routes.</p>
+          </div>
+          <div id="p3-features" class="detail-pane">
+            <div class="detail-section-title">Key Features</div>
+            <ul class="feature-list">
+              <li>Full product catalog — search, filter by category, price range, and rating</li>
+              <li>Persistent shopping cart saved to localStorage + synced on login</li>
+              <li>Secure Stripe Payment Intents integration with webhook order confirmation</li>
+              <li>Order tracking dashboard — Pending → Shipped → Delivered states</li>
+              <li>Product reviews and star ratings with one-review-per-purchase enforcement</li>
+              <li>Admin panel: inventory CRUD, image upload (Cloudinary), low-stock alerts</li>
+              <li>Role-based access control — Customer, Seller, Admin roles</li>
+              <li>Sales analytics charts — daily revenue, top products, order trends</li>
+              <li>Email receipts via Nodemailer on successful order placement</li>
+            </ul>
+          </div>
+          <div id="p3-arch" class="detail-pane">
+            <div class="detail-section-title">System Architecture</div>
+            <div class="arch-grid">
+              <div class="arch-card"><div class="arch-card-title">Frontend</div><div class="arch-card-body">React 18, Redux Toolkit, RTK Query, React Router v6, Stripe.js, Tailwind</div></div>
+              <div class="arch-card"><div class="arch-card-title">Backend</div><div class="arch-card-body">Node.js, Express.js, Stripe SDK, Nodemailer, Multer, Cloudinary</div></div>
+              <div class="arch-card"><div class="arch-card-title">Database</div><div class="arch-card-body">MongoDB Atlas — Products, Users, Orders, Reviews collections with aggregation pipelines for analytics</div></div>
+              <div class="arch-card"><div class="arch-card-title">Payments</div><div class="arch-card-body">Stripe Payment Intents + Webhooks. Webhook verifies payment_intent.succeeded before marking order as paid</div></div>
+            </div>
+          </div>
+          <div id="p3-code" class="detail-pane">
+            <div class="detail-section-title">Code Snippet — Stripe Checkout + Webhook</div>
+            <div class="code-block">
+              <div class="code-bar">
+                <div class="code-bar-dot" style="background:#ff5f57"></div>
+                <div class="code-bar-dot" style="background:#ffbd2e"></div>
+                <div class="code-bar-dot" style="background:#28c840"></div>
+                <span class="code-bar-filename">routes/paymentRoutes.js</span>
+                <button class="code-copy-btn" onclick="copyCode(this)">Copy</button>
+              </div>
+              <pre class="code-body"><span class="cm">// Create Stripe Payment Intent</span>
+router.<span class="fn">post</span>(<span class="st">'/create-payment-intent'</span>, protect, <span class="kw">async</span> (req, res) => {
+  <span class="kw">const</span> { cartItems } = req.body;
+  <span class="kw">const</span> amount = cartItems.<span class="fn">reduce</span>((sum, item) =>
+    sum + item.price * item.qty * <span class="nu">100</span>, <span class="nu">0</span>); <span class="cm">// in paise/cents</span>
+
+  <span class="kw">const</span> paymentIntent = <span class="kw">await</span> stripe.paymentIntents.<span class="fn">create</span>({
+    amount, currency: <span class="st">'inr'</span>,
+    metadata: { userId: req.user._id.<span class="fn">toString</span>() },
+  });
+  res.<span class="fn">json</span>({ clientSecret: paymentIntent.client_secret });
+});
+
+<span class="cm">// Stripe Webhook — confirm order on payment success</span>
+router.<span class="fn">post</span>(<span class="st">'/webhook'</span>, express.<span class="fn">raw</span>({ type: <span class="st">'application/json'</span> }), (req, res) => {
+  <span class="kw">const</span> sig = req.headers[<span class="st">'stripe-signature'</span>];
+  <span class="kw">let</span> event;
+  <span class="kw">try</span> {
+    event = stripe.webhooks.<span class="fn">constructEvent</span>(req.body, sig, process.env.STRIPE_WEBHOOK_SECRET);
+  } <span class="kw">catch</span> (err) { <span class="kw">return</span> res.status(<span class="nu">400</span>).<span class="fn">send</span>(`Webhook Error: ${err.message}`); }
+
+  <span class="kw">if</span> (event.type === <span class="st">'payment_intent.succeeded'</span>) {
+    <span class="kw">const</span> { userId } = event.data.object.metadata;
+    Order.<span class="fn">findOneAndUpdate</span>({ user: userId, isPaid: <span class="kw">false</span> },
+      { isPaid: <span class="kw">true</span>, paidAt: <span class="kw">new</span> <span class="fn">Date</span>(), status: <span class="st">'Processing'</span> });
+  }
+  res.<span class="fn">json</span>({ received: <span class="kw">true</span> });
+});</pre>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ── PROJECT 4 ── -->
+      <div class="project-card reveal">
+        <div class="project-header">
+          <div class="project-num-badge">04</div>
+          <div class="project-meta">
+            <div class="project-category">Web App · Project Management</div>
+            <div class="project-title">TaskFlow — Kanban Project Manager</div>
+          </div>
+          <button class="project-expand-btn" onclick="toggleProject(this)" title="Expand">+</button>
+        </div>
+        <div class="project-summary-row">
+          <div class="project-desc">A real-time Kanban board application for teams to organize tasks, track deadlines, and collaborate. Features drag-and-drop task cards across columns, live updates via WebSockets, file attachments, and per-project member management with granular permissions.</div>
+          <div class="project-quick-links">
+            <a href="https://github.com/AvadhutMore1" class="proj-link proj-github" target="_blank">⟨/⟩ GitHub</a>
+            <a href="#" class="proj-link proj-demo" target="_blank">↗ Live Demo</a>
+          </div>
+        </div>
+        <div class="tech-stack">
+          <span class="tech-tag">React.js</span><span class="tech-tag">React DnD</span><span class="tech-tag">Node.js</span><span class="tech-tag">Express.js</span><span class="tech-tag">MongoDB</span><span class="tech-tag">Socket.io</span><span class="tech-tag">Tailwind CSS</span><span class="tech-tag">date-fns</span>
+        </div>
+        <div class="project-detail">
+          <div class="detail-tabs">
+            <button class="dtab active" onclick="switchTab(this,'p4-overview')">Overview</button>
+            <button class="dtab" onclick="switchTab(this,'p4-features')">Features</button>
+            <button class="dtab" onclick="switchTab(this,'p4-arch')">Architecture</button>
+            <button class="dtab" onclick="switchTab(this,'p4-code')">Code Snippet</button>
+          </div>
+          <div id="p4-overview" class="detail-pane active">
+            <div class="detail-section-title">Project Overview</div>
+            <p style="color:var(--muted);font-size:14px;line-height:1.8;margin-bottom:16px">TaskFlow is a collaborative project management tool inspired by Trello and Jira. Multiple users can work on the same board simultaneously — when one user moves a card, all other members see the update instantly via Socket.io. Each task card supports descriptions, checklists, due dates, file attachments, labels, and comments.</p>
+            <p style="color:var(--muted);font-size:14px;line-height:1.8">Projects support member roles: Owner, Admin, and Member. Role-based guards on both frontend routes and backend API endpoints prevent unauthorized actions. Overdue tasks trigger email reminders via a scheduled cron job.</p>
+          </div>
+          <div id="p4-features" class="detail-pane">
+            <div class="detail-section-title">Key Features</div>
+            <ul class="feature-list">
+              <li>Drag-and-drop task cards between Kanban columns using React DnD</li>
+              <li>Real-time board sync — all members see changes instantly via Socket.io</li>
+              <li>Task cards with checklists, due dates, priority labels, and file attachments</li>
+              <li>Member invite system — invite via email link, role assignment (Owner/Admin/Member)</li>
+              <li>Activity log per board — full history of all changes with timestamps</li>
+              <li>Overdue task email reminders via node-cron scheduled job</li>
+              <li>Board-level and card-level comment threads</li>
+              <li>Dark/light mode with theme persisted to localStorage</li>
+            </ul>
+          </div>
+          <div id="p4-arch" class="detail-pane">
+            <div class="detail-section-title">System Architecture</div>
+            <div class="arch-grid">
+              <div class="arch-card"><div class="arch-card-title">Frontend</div><div class="arch-card-body">React 18, React DnD Kit, Socket.io-client, date-fns, Tailwind CSS, Zustand</div></div>
+              <div class="arch-card"><div class="arch-card-title">Backend</div><div class="arch-card-body">Node.js, Express, Socket.io (namespaced per board), node-cron for reminders</div></div>
+              <div class="arch-card"><div class="arch-card-title">Database</div><div class="arch-card-body">MongoDB: Boards, Columns, Cards, Members, ActivityLog. Card order stored as integer position</div></div>
+              <div class="arch-card"><div class="arch-card-title">Realtime</div><div class="arch-card-body">Socket.io rooms named by boardId. Events: card_moved, card_updated, member_joined</div></div>
+            </div>
+          </div>
+          <div id="p4-code" class="detail-pane">
+            <div class="detail-section-title">Code Snippet — Real-time Card Move Handler</div>
+            <div class="code-block">
+              <div class="code-bar">
+                <div class="code-bar-dot" style="background:#ff5f57"></div>
+                <div class="code-bar-dot" style="background:#ffbd2e"></div>
+                <div class="code-bar-dot" style="background:#28c840"></div>
+                <span class="code-bar-filename">socket/boardEvents.js</span>
+                <button class="code-copy-btn" onclick="copyCode(this)">Copy</button>
+              </div>
+              <pre class="code-body"><span class="cm">// Server-side Socket.io board namespace</span>
+<span class="kw">const</span> boardNS = io.<span class="fn">of</span>(<span class="st">'/board'</span>);
+
+boardNS.<span class="fn">on</span>(<span class="st">'connection'</span>, (socket) => {
+  socket.<span class="fn">on</span>(<span class="st">'join_board'</span>, (boardId) => {
+    socket.<span class="fn">join</span>(boardId);
+    console.<span class="fn">log</span>(`User joined board: ${boardId}`);
+  });
+
+  <span class="cm">// When a card is dragged to a new column</span>
+  socket.<span class="fn">on</span>(<span class="st">'card_move'</span>, <span class="kw">async</span> ({ cardId, fromColId, toColId, newPosition, boardId }) => {
+    <span class="kw">await</span> Card.<span class="fn">findByIdAndUpdate</span>(cardId, {
+      column: toColId,
+      position: newPosition,
+    });
+    <span class="cm">// Reorder sibling cards in destination column</span>
+    <span class="kw">await</span> Card.<span class="fn">updateMany</span>(
+      { column: toColId, _id: { $ne: cardId }, position: { $gte: newPosition } },
+      { $inc: { position: <span class="nu">1</span> } }
+    );
+    <span class="cm">// Broadcast to all other board members</span>
+    socket.<span class="fn">to</span>(boardId).<span class="fn">emit</span>(<span class="st">'card_moved'</span>, { cardId, fromColId, toColId, newPosition });
+  });
+});</pre>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ── PROJECT 5 ── -->
+      <div class="project-card reveal">
+        <div class="project-header">
+          <div class="project-num-badge">05</div>
+          <div class="project-meta">
+            <div class="project-category">Backend API · REST · Documentation</div>
+            <div class="project-title">BlogAPI — Production-Ready REST API</div>
+          </div>
+          <button class="project-expand-btn" onclick="toggleProject(this)" title="Expand">+</button>
+        </div>
+        <div class="project-summary-row">
+          <div class="project-desc">A robust, well-documented RESTful API for a multi-author blogging platform. Implements JWT authentication with refresh tokens, RBAC, full CRUD for posts/categories/tags, advanced search and pagination, image uploads, rate limiting, and interactive Swagger documentation at <code style="color:var(--blue);font-family:var(--font-mono);font-size:12px">/api/docs</code>.</div>
+          <div class="project-quick-links">
+            <a href="https://github.com/AvadhutMore1" class="proj-link proj-github" target="_blank">⟨/⟩ GitHub</a>
+            <a href="#" class="proj-link proj-demo" target="_blank">↗ API Docs</a>
+          </div>
+        </div>
+        <div class="tech-stack">
+          <span class="tech-tag">Node.js</span><span class="tech-tag">Express.js</span><span class="tech-tag">MongoDB</span><span class="tech-tag">Mongoose</span><span class="tech-tag">JWT</span><span class="tech-tag">Cloudinary</span><span class="tech-tag">Swagger UI</span><span class="tech-tag">express-rate-limit</span><span class="tech-tag">Joi Validation</span>
+        </div>
+        <div class="project-detail">
+          <div class="detail-tabs">
+            <button class="dtab active" onclick="switchTab(this,'p5-overview')">Overview</button>
+            <button class="dtab" onclick="switchTab(this,'p5-features')">Features</button>
+            <button class="dtab" onclick="switchTab(this,'p5-arch')">Architecture</button>
+            <button class="dtab" onclick="switchTab(this,'p5-code')">Code Snippet</button>
+          </div>
+          <div id="p5-overview" class="detail-pane active">
+            <div class="detail-section-title">Project Overview</div>
+            <p style="color:var(--muted);font-size:14px;line-height:1.8;margin-bottom:16px">BlogAPI is designed to be the backend engine for any blogging or CMS product. It exposes clean, versioned REST endpoints (/api/v1/...) with comprehensive error handling, input validation using Joi, and detailed Swagger/OpenAPI documentation available at /api/docs. Every route is documented with request/response schemas and example payloads.</p>
+            <p style="color:var(--muted);font-size:14px;line-height:1.8">Security is a first-class concern: rate limiting prevents brute-force attacks, helmet.js sets security headers, CORS is configurable per environment, and all user input is sanitized to prevent injection attacks.</p>
+          </div>
+          <div id="p5-features" class="detail-pane">
+            <div class="detail-section-title">Key Features</div>
+            <ul class="feature-list">
+              <li>JWT access tokens (15 min) + Refresh tokens (7 days) with token rotation</li>
+              <li>Role-based access control — Reader, Author, Editor, Admin</li>
+              <li>Full CRUD for Posts, Categories, Tags, Comments, and Users</li>
+              <li>Advanced query: full-text search, filter by tag/category, cursor-based pagination</li>
+              <li>Image upload for post cover images via Cloudinary with auto-optimization</li>
+              <li>Rate limiting: 100 req/15 min globally, 10 req/15 min on auth routes</li>
+              <li>Interactive Swagger UI at /api/docs with try-it-out support</li>
+              <li>Joi schema validation on all incoming request bodies</li>
+              <li>helmet.js security headers + mongo-sanitize for injection prevention</li>
+            </ul>
+          </div>
+          <div id="p5-arch" class="detail-pane">
+            <div class="detail-section-title">System Architecture</div>
+            <div class="arch-grid">
+              <div class="arch-card"><div class="arch-card-title">API Layer</div><div class="arch-card-body">Express.js Router → Controller → Service → Model pattern. Async error wrapper eliminates try/catch boilerplate</div></div>
+              <div class="arch-card"><div class="arch-card-title">Database</div><div class="arch-card-body">MongoDB with Mongoose. Text indexes on title+body for full-text search. Virtual populate for comment counts</div></div>
+              <div class="arch-card"><div class="arch-card-title">Auth</div><div class="arch-card-body">Access token in Authorization header, refresh token in httpOnly cookie. Rotation on every refresh call</div></div>
+              <div class="arch-card"><div class="arch-card-title">Docs</div><div class="arch-card-body">swagger-jsdoc parses JSDoc comments in route files. swagger-ui-express serves interactive UI at /api/docs</div></div>
+            </div>
+          </div>
+          <div id="p5-code" class="detail-pane">
+            <div class="detail-section-title">Code Snippet — Post Controller with Pagination & Search</div>
+            <div class="code-block">
+              <div class="code-bar">
+                <div class="code-bar-dot" style="background:#ff5f57"></div>
+                <div class="code-bar-dot" style="background:#ffbd2e"></div>
+                <div class="code-bar-dot" style="background:#28c840"></div>
+                <span class="code-bar-filename">controllers/postController.js</span>
+                <button class="code-copy-btn" onclick="copyCode(this)">Copy</button>
+              </div>
+              <pre class="code-body"><span class="cm">/**
+ * GET /api/v1/posts
+ * Query: ?search=&category=&tag=&page=1&limit=10
+ */</span>
+<span class="kw">const</span> <span class="fn">getPosts</span> = <span class="fn">asyncHandler</span>(<span class="kw">async</span> (req, res) => {
+  <span class="kw">const</span> { search, category, tag, page = <span class="nu">1</span>, limit = <span class="nu">10</span> } = req.query;
+  <span class="kw">const</span> query = { status: <span class="st">'published'</span> };
+
+  <span class="kw">if</span> (search) {
+    query.$text = { $search: search }; <span class="cm">// MongoDB text index</span>
+  }
+  <span class="kw">if</span> (category) query.category = category;
+  <span class="kw">if</span> (tag) query.tags = { $in: [tag] };
+
+  <span class="kw">const</span> skip = (page - <span class="nu">1</span>) * limit;
+  <span class="kw">const</span> [posts, total] = <span class="kw">await</span> Promise.<span class="fn">all</span>([
+    Post.<span class="fn">find</span>(query)
+      .<span class="fn">populate</span>(<span class="st">'author'</span>, <span class="st">'name avatar'</span>)
+      .<span class="fn">populate</span>(<span class="st">'category'</span>, <span class="st">'name slug'</span>)
+      .<span class="fn">sort</span>({ createdAt: -<span class="nu">1</span> })
+      .<span class="fn">skip</span>(skip)
+      .<span class="fn">limit</span>(<span class="fn">Number</span>(limit)),
+    Post.<span class="fn">countDocuments</span>(query),
+  ]);
+
+  res.<span class="fn">json</span>({
+    success: <span class="kw">true</span>,
+    data: posts,
+    pagination: {
+      total, page: <span class="fn">Number</span>(page), limit: <span class="fn">Number</span>(limit),
+      pages: Math.<span class="fn">ceil</span>(total / limit),
+    },
+  });
+});</pre>
             </div>
           </div>
         </div>
@@ -879,33 +1287,36 @@ body.light-mode .doc-line.dark{background:rgba(0,0,0,0.04)}
         </div>
       </div>
 
-      <form action="https://formspree.io/f/mgodvwab" method="POST">
-
       <div class="contact-form reveal reveal-delay-2">
-        <div class="form-row">
-          
-          <div class="form-group">
-            <label class="form-label">Name</label>
-            <input type="text" class="form-input" placeholder="Your name" id="fname">
+        <div id="formWrap">
+          <div class="form-row">
+            <div class="form-group">
+              <label class="form-label">Name *</label>
+              <input type="text" class="form-input" placeholder="Your name" id="fname" required name="name">
+            </div>
+            <div class="form-group">
+              <label class="form-label">Email *</label>
+              <input type="email" class="form-input" placeholder="your@email.com" id="femail" required name="email">
+            </div>
           </div>
           <div class="form-group">
-            <label class="form-label">Email</label>
-            <input type="email" class="form-input" placeholder="your@email.com" id="femail">
+            <label class="form-label">Subject *</label>
+            <input type="text" class="form-input" placeholder="What's this about?" id="fsubject" required name="name">
           </div>
+          <div class="form-group">
+            <label class="form-label">Message *</label>
+            <textarea class="form-input" placeholder="Tell me about your project or opportunity..." id="fmessage" required name="message"></textarea>
+          </div>
+          <button class="form-submit" id="submitBtn" onclick="submitForm()">
+            <span id="btnText">Send Message 🚀</span>
+          </button>
+          <div id="formError" style="display:none;text-align:center;padding:12px;color:#f87171;font-family:var(--font-mono);font-size:13px;margin-top:8px"></div>
         </div>
-        <div class="form-group">
-          <label class="form-label">Subject</label>
-          <input type="text" class="form-input" placeholder="What's this about?" id="fsubject">
+        <div id="formSuccess" style="display:none;text-align:center;padding:40px 20px">
+          <div style="font-size:3rem;margin-bottom:16px">✅</div>
+          <div style="font-family:var(--font-head);font-size:1.2rem;font-weight:700;margin-bottom:8px">Message Sent!</div>
+          <div style="color:var(--muted);font-size:14px">Thanks for reaching out, I'll get back to you within 24 hours.</div>
         </div>
-        <div class="form-group">
-          <label class="form-label">Message</label>
-          <textarea class="form-input" placeholder="Tell me about your project or opportunity..." id="fmessage"></textarea>
-        </div>
-        <button type="submit" class="form-submit" >
-          Send Message 🚀
-        </button>
-      </form>
-        <div class="form-success" id="formSuccess">✅ Message sent! I'll get back to you shortly.</div>
       </div>
     </div>
   </div>
@@ -1151,16 +1562,86 @@ document.getElementById('menuBtn').addEventListener('click',()=>document.getElem
 document.getElementById('mobileClose').addEventListener('click',()=>document.getElementById('mobileMenu').classList.remove('open'));
 function closeMobile(){document.getElementById('mobileMenu').classList.remove('open');}
 
-/* ── CONTACT FORM ── */
-function submitForm(){
-  const n=document.getElementById('fname').value;
-  const e=document.getElementById('femail').value;
-  const m=document.getElementById('fmessage').value;
-  if(!n||!e||!m){alert('Please fill in all required fields.');return;}
-  const link=`mailto:moreavadhut1703@gmail.com?subject=Portfolio Contact from ${encodeURIComponent(n)}&body=${encodeURIComponent(m)}%0A%0AFrom: ${encodeURIComponent(e)}`;
-  window.location.href=link;
-  document.getElementById('formSuccess').style.display='block';
-  setTimeout(()=>document.getElementById('formSuccess').style.display='none',4000);
+/* ── PROJECT EXPAND / TABS ── */
+function toggleProject(btn){
+  const card = btn.closest('.project-card');
+  const detail = card.querySelector('.project-detail');
+  const isOpen = detail.classList.contains('open');
+  // Close all others
+  document.querySelectorAll('.project-detail.open').forEach(d=>{
+    d.classList.remove('open');
+    d.previousElementSibling && d.closest('.project-card').querySelector('.project-expand-btn').classList.remove('open');
+  });
+  document.querySelectorAll('.project-expand-btn.open').forEach(b=>b.classList.remove('open'));
+  if(!isOpen){
+    detail.classList.add('open');
+    btn.classList.add('open');
+    // Scroll into view smoothly
+    setTimeout(()=>detail.scrollIntoView({behavior:'smooth',block:'nearest'}),60);
+  }
+}
+function switchTab(tabBtn, paneId){
+  const card = tabBtn.closest('.project-card');
+  card.querySelectorAll('.dtab').forEach(t=>t.classList.remove('active'));
+  card.querySelectorAll('.detail-pane').forEach(p=>p.classList.remove('active'));
+  tabBtn.classList.add('active');
+  document.getElementById(paneId).classList.add('active');
+}
+function copyCode(btn){
+  const pre = btn.closest('.code-block').querySelector('pre');
+  navigator.clipboard.writeText(pre.innerText).then(()=>{
+    btn.textContent='Copied!';
+    setTimeout(()=>btn.textContent='Copy',2000);
+  });
+}
+
+/* ── CONTACT FORM — FORMSPREE ── */
+async function submitForm(){
+  const name    = document.getElementById('fname').value.trim();
+  const email   = document.getElementById('femail').value.trim();
+  const subject = document.getElementById('fsubject').value.trim();
+  const message = document.getElementById('fmessage').value.trim();
+  const errEl   = document.getElementById('formError');
+  const btn     = document.getElementById('submitBtn');
+  const btnText = document.getElementById('btnText');
+
+  errEl.style.display='none';
+  if(!name||!email||!subject||!message){
+    errEl.textContent='⚠ Please fill in all required fields.';
+    errEl.style.display='block';
+    return;
+  }
+  const emailRx=/^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+  if(!emailRx.test(email)){
+    errEl.textContent='⚠ Please enter a valid email address.';
+    errEl.style.display='block';
+    return;
+  }
+
+  // Loading state
+  btn.disabled=true;
+  btnText.textContent='Sending... ⏳';
+
+  try{
+    const res = await fetch('https://formspree.io/f/mgodvwab',{
+      method:'POST',
+      headers:{'Content-Type':'application/json','Accept':'application/json'},
+      body:JSON.stringify({name,email,subject,message,_replyto:email}),
+    });
+    if(res.ok){
+      document.getElementById('formWrap').style.display='none';
+      document.getElementById('formSuccess').style.display='block';
+    } else {
+      const data = await res.json();
+      errEl.textContent = data?.errors?.[0]?.message || '⚠ Something went wrong. Please try again.';
+      errEl.style.display='block';
+      btn.disabled=false; btnText.textContent='Send Message 🚀';
+    }
+  }catch(e){
+    errEl.textContent='⚠ Network error. Please check your connection and try again.';
+    errEl.style.display='block';
+    btn.disabled=false; btnText.textContent='Send Message 🚀';
+  }
 }
 
 /* ── SMOOTH SCROLL NAV ── */
@@ -1184,5 +1665,27 @@ window.addEventListener('resize',()=>{
   document.getElementById('themeBtnMob').style.display=m?'flex':'none';
 });
 </script>
+
+<script>
+const form = document.getElementById("contactForm");
+if(form){
+form.addEventListener("submit", async function(e) {
+  e.preventDefault();
+  const data = new FormData(form);
+  const response = await fetch(form.action, {
+    method: "POST",
+    body: data,
+    headers: {'Accept': 'application/json'}
+  });
+  if (response.ok) {
+    alert("✅ Message sent successfully!");
+    form.reset();
+  } else {
+    alert("❌ Error sending message.");
+  }
+});
+}
+</script>
+
 </body>
 </html>
